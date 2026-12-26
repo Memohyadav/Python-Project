@@ -1,0 +1,11 @@
+Rent = int(input("Enter your flat rent = "))
+Food = int(input("Enter your food ordered for snaking = "))
+Electricity = int(input("Enter your electricity unit spend = "))
+charge__per_unit = int(input("Enter charge per unit of electricity = "))
+Person__living = int(input("Enter number of persons living in the flat = "))
+
+total__rent = Rent + Food + Electricity * charge__per_unit 
+individual__share = total__rent/Person__living
+
+print("Total rent of the flat is = ", total__rent)
+print("Individual share of rent for each person is = ", individual__share)
