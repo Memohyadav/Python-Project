@@ -1,0 +1,61 @@
+
+accounts = {}
+
+while True:
+    print("\n===== BANK MANAGEMENT SYSTEM =====")
+    print("1. Create Account")
+    print("2. Check Balance")
+    print("3. Deposit")
+    print("4. Withdraw")
+    print("5. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        acc = input("Enter Account Number: ")
+
+        if acc in accounts:
+            print("Account already exists!")
+        else:
+            name = input("Enter Name: ")
+            accounts[acc] = {"name": name, "balance": 0}
+            print("Account Created Successfully!")
+
+    elif choice == "2":
+        acc = input("Enter Account Number: ")
+        if acc in accounts:
+            print("Name:", accounts[acc]["name"])
+            print("Balance:", accounts[acc]["balance"])
+        else:
+            print("Account Not Found!")
+
+    elif choice == "3":
+        acc = input("Enter Account Number: ")
+        if acc in accounts:
+            amount = float(input("Enter Deposit Amount: "))
+            if amount > 0:
+                accounts[acc]["balance"] += amount
+                print("Deposit Successful!")
+            else:
+                print("Invalid Amount!")
+        else:
+            print("Account Not Found!")
+
+    elif choice == "4":
+        acc = input("Enter Account Number: ")
+        if acc in accounts:
+            amount = float(input("Enter Withdrawal Amount: "))
+            if 0 < amount <= accounts[acc]["balance"]:
+                accounts[acc]["balance"] -= amount
+                print("Withdrawal Successful!")
+            else:
+                print("Invalid Amount or Insufficient Balance!")
+        else:
+            print("Account Not Found!")
+
+    elif choice == "5":
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice!")

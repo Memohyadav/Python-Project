@@ -1,0 +1,32 @@
+import random
+
+roll__count = 0
+
+print("Welcome to our game world !! ")
+
+while True:
+ user__choice = input("Roll your dice  (Y/N): ")
+
+ if(user__choice  == 'Y'):
+    new__dice = int(input("How many dice you want to roll : "))
+
+    for i in range(new__dice):
+       dice = random.randint(1,6)
+       print(dice)
+
+    roll__count += 1 
+    print("You have rolled ", roll__count,"times a session")
+
+    
+ elif(user__choice == "N"):
+    print("Total roll ", roll__count )
+    print("---Thanks for Playing !!---")
+    break
+ else:
+    print("Invalid choice--")
+    
+
+    
+
+
+
